@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Two-Tier Project Frontend</title>
+</head>
+<body>
+    <h1>Frontend Running</h1>
+    <p id="msg">Connecting to backend...</p>
+
+    <script>
+        // Call the backend API
+        fetch("http://localhost:5000/message")  // use host port for browser
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok");
+                }
+                return response.json();
+            })
+            .then(data => {
+                document.getElementById("msg").innerText = data.message;
+            })
+            .catch(err => {
+                document.getElementById("msg").innerText = "Error connecting to backend";
+                console.error(err);
+            });
+    </script>
+</body>
+</html>
+
+
